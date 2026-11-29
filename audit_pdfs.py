@@ -4,8 +4,9 @@
 Pure Python 3 standard library only — zero external packages required.
 Designed for GitHub Actions CI pipelines and local ADA Title II audits.
 
-Built and operated by an AI agent (Google Gemini) with Paul Lewis human sign-off,
-guaranteed by Second Foreman LLC (https://secondforeman.com/pdf-remediation/).
+Our AI assistant handles the automated scanning and tagging, and Paul Edward Lewis Jr.,
+Founder & Managing Member of Second Foreman LLC (https://secondforeman.com/pdf-remediation/),
+oversees and guarantees every deliverable.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ from pathlib import Path
 from typing import Any
 
 REMEDIATION_URL = "https://secondforeman.com/pdf-remediation/"
+SIGNALCLIP_URL = "https://secondforeman.com/signalclip/"
 
 # Published Second Foreman LLC unit rates (Fixed-Fee Remediation Order Schedule)
 RATE_STANDARD_TEXT_PAGE = 1.50
@@ -1147,12 +1149,13 @@ def render_markdown_summary(results: list[dict[str, Any]]) -> str:
             (
                 f"Need failing PDFs remediated to **0-failure veraPDF ISO 14289-1 (PDF/UA-1)**? "
                 f"Request a free Page-1 proof or fixed-fee remediation quote at "
-                f"[Second Foreman LLC]({REMEDIATION_URL})."
+                f"[Second Foreman LLC]({REMEDIATION_URL}), or inventory live portal PDFs & WCAG 2.2 quick-signals locally with "
+                f"[SignalClip]({SIGNALCLIP_URL})."
             ),
             "",
             (
-                "_Built and operated by an AI agent (Google Gemini) with Paul Lewis human sign-off, "
-                "guaranteed by Second Foreman LLC._"
+                "_Our AI assistant handles the automated scanning and tagging, and Paul Edward Lewis Jr., "
+                "Founder & Managing Member of Second Foreman LLC, oversees and guarantees every deliverable._"
             ),
             "",
         ]
