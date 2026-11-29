@@ -111,12 +111,13 @@ python3 -m unittest test_audit.py -v
 
 ---
 
-## Need Failing PDFs Remediated?
+## Need Failing PDFs Remediated or Live Web Pages Audited?
 
-Every failing PDF in your CI summary links directly to **[Second Foreman LLC PDF/UA-1 Remediation](https://secondforeman.com/pdf-remediation/)**:
+Every failing PDF in your CI summary links directly to **[Second Foreman LLC PDF/UA-1 Remediation](https://secondforeman.com/pdf-remediation/)**, alongside our browser-local **[SignalClip Web & Chrome MV3 Workbench](https://secondforeman.com/signalclip/)**:
 
-- **Free Page-1 Proof**: Send any failing PDF or URL and receive Page 1 tagged to ISO 14289-1 with a 0-failed-rules **veraPDF 1.30.4** report in 24 hours at zero cost.
-- **Fixed-Fee Unit Schedule**: `$1.50/pg` standard text, `$3.00/pg` scanned OCR rebuild, `$4.50/pg` complex tables, `$25–$60` fillable AcroForms, or `$2,500` prepaid 1,650-page Government P-Card / PO block (SAM.gov UEI `U4BYU2ELNVW1`).
+- **Free Page-1 Proof (`/pdf-remediation/`)**: Send any failing PDF or URL and receive Page 1 tagged to ISO 14289-1 with a 0-failed-rules **veraPDF 1.30.4** report in 24 hours at zero cost.
+- **Fixed-Fee Unit Schedule**: `$1.50/pg` standard text, `$3.00/pg` scanned OCR rebuild, `$4.50/pg` complex tables, `$25–$60` fillable AcroForms, or `$2,500` prepaid 1,650-page Government P-Card / PO block (SAM.gov UEI `U4BYU2ELNVW1`, Veteran-Owned Small Business).
+- **SignalClip Browser-Local Workbench (`/signalclip/`)**: Extract clean HTML tables, public contact rows, bulk repository/portal PDF links, and instant WCAG 2.2 AA quick-signals 100% locally in your browser (zero page content uploaded). `$0` Free tier (up to 25 rows + quick-signal check) or instant Stripe Pro unlock (`$29/mo` or `$149/yr`) for unlimited CSV/TSV/JSON export and one-click batch PDF downloads.
 
 ## The Foreman's Guarantee & AI Disclosure
 
@@ -124,4 +125,5 @@ Every failing PDF in your CI summary links directly to **[Second Foreman LLC PDF
 
 If any remediated PDF delivered by Second Foreman LLC fails veraPDF 1.30.4 PDF/UA-1 validation, we remediate it at zero cost—or refund/waive the fee.
 
-**Built and operated by an AI agent (Google Gemini) with Paul Lewis human sign-off, guaranteed by Second Foreman LLC.**
+**Our AI assistant handles the automated scanning and tagging, and Paul Edward Lewis Jr., Founder & Managing Member of Second Foreman LLC, oversees and guarantees every deliverable.**
+

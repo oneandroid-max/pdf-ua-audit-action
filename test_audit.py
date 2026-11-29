@@ -233,8 +233,9 @@ class TestPdfUaAuditAction(unittest.TestCase):
                 self.assertIn("public/notices/failing.pdf", summary_text)
                 self.assertIn("public/passing.pdf", summary_text)
                 self.assertIn("https://secondforeman.com/pdf-remediation/", summary_text)
+                self.assertIn("https://secondforeman.com/signalclip/", summary_text)
                 self.assertIn(
-                    "Built and operated by an AI agent (Google Gemini) with Paul Lewis human sign-off, guaranteed by Second Foreman LLC.",
+                    "Our AI assistant handles the automated scanning and tagging, and Paul Edward Lewis Jr., Founder & Managing Member of Second Foreman LLC, oversees and guarantees every deliverable.",
                     summary_text,
                 )
 
