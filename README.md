@@ -13,6 +13,10 @@ Zero-dependency Python 3 GitHub Action that scans `**/*.pdf` in your repository 
 - **Handles modern PDFs**: parses uncompressed objects as well as PDF 1.5+ `/ObjStm` compressed object streams and `/FlateDecode` XMP/content streams.
 - **Built for ADA Title II, EU EAA (`EN 301 549`) & Section 508 teams**: municipalities, transit agencies, housing authorities, universities, EU/UK digital services, SaaS docs portals, and federal contractors.
 
+> **Run Instantly in Your Browser (Zero File Upload) or Unlock Pro Exports:**
+> - **[Zero-Upload PDF/UA-1 File Inspector](https://secondforeman.com/bidradar/pdf-ua-file-inspector/)** · **[Fillable AcroForm & VPAT 2.5 Auditor](https://secondforeman.com/bidradar/vpat-acroform-auditor/)** · **[Texas DIR PDAA, VADSIR & State Scorer](https://secondforeman.com/bidradar/state-procurement-pdaa-vadsir-scorer/)** · **[EU EAA / EN 301 549 Auditor](https://secondforeman.com/bidradar/eaa-en-301-549-auditor/)**
+> - **Instant Self-Serve Pro Pass (Stripe):** [**Unlock Monthly Pro ($29/mo, cancel anytime)**](https://buy.stripe.com/bJeaEWbzU1Cd3Lt3wsfUQ05) · [**Founding Annual Suite ($149/yr)**](https://buy.stripe.com/8x214meM6cgRchZ1okfUQ06) — *billed via Second Foreman's unified **SignalClip Pro** pass; one instant `SC1.` key unlocks 500-PDF batch CSVs, automated VPAT 2.5 / PDAA / Annex V `.md`+`.csv` exports, BidRadar, ContextGuard & SignalClip.*
+
 ---
 
 ## Quick Start
