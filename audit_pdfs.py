@@ -27,6 +27,7 @@ from typing import Any
 
 REMEDIATION_URL = "https://secondforeman.com/pdf-remediation/"
 SIGNALCLIP_URL = "https://secondforeman.com/signalclip/"
+PDF_INSPECTOR_URL = "https://secondforeman.com/bidradar/pdf-ua-file-inspector/"
 
 # Published Second Foreman LLC unit rates (Fixed-Fee Remediation Order Schedule)
 RATE_STANDARD_TEXT_PAGE = 1.50
@@ -1149,7 +1150,8 @@ def render_markdown_summary(results: list[dict[str, Any]]) -> str:
             (
                 f"Need failing PDFs remediated to **0-failure veraPDF ISO 14289-1 (PDF/UA-1)**? "
                 f"Request a free Page-1 proof or fixed-fee remediation quote at "
-                f"[Second Foreman LLC]({REMEDIATION_URL}), or inventory live portal PDFs & WCAG 2.2 quick-signals locally with "
+                f"[Second Foreman LLC]({REMEDIATION_URL}), batch-audit up to 500 PDFs in browser RAM at "
+                f"[PDF/UA-1 File Inspector]({PDF_INSPECTOR_URL}), or inventory live portal PDFs & WCAG 2.2 quick-signals locally with "
                 f"[SignalClip]({SIGNALCLIP_URL})."
             ),
             "",
