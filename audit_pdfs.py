@@ -31,6 +31,7 @@ SIGNALCLIP_CWS_URL = "https://chromewebstore.google.com/detail/gmoeoooobgmecpnik
 PDF_INSPECTOR_URL = "https://secondforeman.com/bidradar/pdf-ua-file-inspector/"
 VPAT_AUDITOR_URL = "https://secondforeman.com/bidradar/vpat-acroform-auditor/"
 EAA_AUDITOR_URL = "https://secondforeman.com/bidradar/eaa-en-301-549-auditor/"
+ADA_EXCEPTIONS_WORKSHEET_URL = "https://secondforeman.com/bidradar/ada-title-ii-exceptions-undue-burden-worksheet/"
 
 # Published Second Foreman LLC unit rates (Fixed-Fee Remediation Order Schedule)
 RATE_STANDARD_TEXT_PAGE = 1.50
@@ -966,6 +967,7 @@ def audit_pdf_bytes(data: bytes, *, file_path: str = "") -> dict[str, Any]:
         "pdfInspectorUrl": PDF_INSPECTOR_URL,
         "vpatAuditorUrl": VPAT_AUDITOR_URL,
         "eaaAuditorUrl": EAA_AUDITOR_URL,
+        "adaExceptionsWorksheetUrl": ADA_EXCEPTIONS_WORKSHEET_URL,
         "auditedAt": audited_at,
     }
 
@@ -1156,7 +1158,8 @@ def render_markdown_summary(results: list[dict[str, Any]]) -> str:
             (
                 f"Need failing PDFs remediated to **0-failure veraPDF ISO 14289-1 (PDF/UA-1)**? "
                 f"Request a free Page-1 proof or fixed-fee remediation quote at "
-                f"[Second Foreman LLC]({REMEDIATION_URL}), audit EU EAA & `EN 301 549` Clause 10 + Annex V statements at "
+                f"[Second Foreman LLC]({REMEDIATION_URL}), triage archived PDFs & § 35.204 undue-burden prerequisites at "
+                f"[DOJ 28 CFR 35.201/35.204 Exceptions & Undue-Burden Worksheet]({ADA_EXCEPTIONS_WORKSHEET_URL}), audit EU EAA & `EN 301 549` Clause 10 + Annex V statements at "
                 f"[EAA & EN 301 549 Auditor]({EAA_AUDITOR_URL}), inspect fillable `/AcroForm` tooltips & generate an automated 14-criterion VPAT 2.5 draft at "
                 f"[Fillable PDF AcroForm & VPAT 2.5 Auditor]({VPAT_AUDITOR_URL}), batch-audit up to 500 PDFs in browser RAM at "
                 f"[PDF/UA-1 File Inspector]({PDF_INSPECTOR_URL}), or inventory live portal PDFs & WCAG 2.2 quick-signals locally with "
@@ -1250,6 +1253,7 @@ def main(argv: list[str] | None = None) -> int:
                 "pdfInspectorUrl": PDF_INSPECTOR_URL,
                 "vpatAuditorUrl": VPAT_AUDITOR_URL,
                 "eaaAuditorUrl": EAA_AUDITOR_URL,
+                "adaExceptionsWorksheetUrl": ADA_EXCEPTIONS_WORKSHEET_URL,
             },
             "results": results,
         }
