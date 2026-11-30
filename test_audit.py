@@ -243,6 +243,10 @@ class TestPdfUaAuditAction(unittest.TestCase):
                     summary_text,
                 )
                 self.assertIn(
+                    "https://secondforeman.com/bidradar/state-procurement-pdaa-vadsir-scorer/",
+                    summary_text,
+                )
+                self.assertIn(
                     "Our AI assistant handles the automated scanning and tagging, and Paul Edward Lewis Jr., Founder & Managing Member of Second Foreman LLC, oversees and guarantees every deliverable.",
                     summary_text,
                 )
@@ -269,12 +273,20 @@ class TestPdfUaAuditAction(unittest.TestCase):
                     "https://secondforeman.com/bidradar/ada-title-ii-exceptions-undue-burden-worksheet/",
                 )
                 self.assertEqual(
+                    payload["summary"]["stateProcurementScorerUrl"],
+                    "https://secondforeman.com/bidradar/state-procurement-pdaa-vadsir-scorer/",
+                )
+                self.assertEqual(
                     payload["results"][0]["eaaAuditorUrl"],
                     "https://secondforeman.com/bidradar/eaa-en-301-549-auditor/",
                 )
                 self.assertEqual(
                     payload["results"][0]["adaExceptionsWorksheetUrl"],
                     "https://secondforeman.com/bidradar/ada-title-ii-exceptions-undue-burden-worksheet/",
+                )
+                self.assertEqual(
+                    payload["results"][0]["stateProcurementScorerUrl"],
+                    "https://secondforeman.com/bidradar/state-procurement-pdaa-vadsir-scorer/",
                 )
 
                 # Blocking mode exits 1 when failing PDF is present
