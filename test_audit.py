@@ -234,8 +234,10 @@ class TestPdfUaAuditAction(unittest.TestCase):
                 self.assertIn("public/passing.pdf", summary_text)
                 self.assertIn("https://secondforeman.com/pdf-remediation/", summary_text)
                 self.assertIn("https://secondforeman.com/signalclip/", summary_text)
+                self.assertIn("https://chromewebstore.google.com/detail/gmoeoooobgmecpnikopanmilbebjdphf", summary_text)
                 self.assertIn("https://secondforeman.com/bidradar/pdf-ua-file-inspector/", summary_text)
                 self.assertIn("https://secondforeman.com/bidradar/vpat-acroform-auditor/", summary_text)
+                self.assertIn("https://secondforeman.com/bidradar/eaa-en-301-549-auditor/", summary_text)
                 self.assertIn(
                     "Our AI assistant handles the automated scanning and tagging, and Paul Edward Lewis Jr., Founder & Managing Member of Second Foreman LLC, oversees and guarantees every deliverable.",
                     summary_text,
@@ -253,6 +255,14 @@ class TestPdfUaAuditAction(unittest.TestCase):
                 self.assertEqual(
                     payload["summary"]["vpatAuditorUrl"],
                     "https://secondforeman.com/bidradar/vpat-acroform-auditor/",
+                )
+                self.assertEqual(
+                    payload["summary"]["eaaAuditorUrl"],
+                    "https://secondforeman.com/bidradar/eaa-en-301-549-auditor/",
+                )
+                self.assertEqual(
+                    payload["results"][0]["eaaAuditorUrl"],
+                    "https://secondforeman.com/bidradar/eaa-en-301-549-auditor/",
                 )
 
                 # Blocking mode exits 1 when failing PDF is present
