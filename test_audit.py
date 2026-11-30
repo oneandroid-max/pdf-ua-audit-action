@@ -235,6 +235,7 @@ class TestPdfUaAuditAction(unittest.TestCase):
                 self.assertIn("https://secondforeman.com/pdf-remediation/", summary_text)
                 self.assertIn("https://secondforeman.com/signalclip/", summary_text)
                 self.assertIn("https://secondforeman.com/bidradar/pdf-ua-file-inspector/", summary_text)
+                self.assertIn("https://secondforeman.com/bidradar/vpat-acroform-auditor/", summary_text)
                 self.assertIn(
                     "Our AI assistant handles the automated scanning and tagging, and Paul Edward Lewis Jr., Founder & Managing Member of Second Foreman LLC, oversees and guarantees every deliverable.",
                     summary_text,
@@ -249,6 +250,10 @@ class TestPdfUaAuditAction(unittest.TestCase):
                 self.assertEqual(payload["summary"]["totalPdfs"], 2)
                 self.assertEqual(payload["summary"]["passedPdfs"], 1)
                 self.assertEqual(payload["summary"]["failedPdfs"], 1)
+                self.assertEqual(
+                    payload["summary"]["vpatAuditorUrl"],
+                    "https://secondforeman.com/bidradar/vpat-acroform-auditor/",
+                )
 
                 # Blocking mode exits 1 when failing PDF is present
                 rc_fail = audit_pdfs.main(
