@@ -13,10 +13,10 @@ Zero-dependency Python 3 GitHub Action that scans `**/*.pdf` in your repository 
 - **Handles modern PDFs**: parses uncompressed objects as well as PDF 1.5+ `/ObjStm` compressed object streams and `/FlateDecode` XMP/content streams.
 - **Built for ADA Title II, EU EAA (`EN 301 549`) & Section 508 teams**: municipalities, transit agencies, housing authorities, universities, EU/UK digital services, SaaS docs portals, and federal contractors.
 
-> **Run Instantly in Your Browser (Zero File Upload) or Unlock Pro Exports:**
+> **Run Instantly in Your Browser (Zero File Upload) or Remediate a Failing PDF in 24 Hours:**
 > - **[Zero-Upload PDF/UA-1 File Inspector](https://secondforeman.com/bidradar/pdf-ua-file-inspector/)** · **[Fillable AcroForm & VPAT 2.5 Auditor](https://secondforeman.com/bidradar/vpat-acroform-auditor/)** · **[Texas DIR PDAA, VADSIR & State Scorer](https://secondforeman.com/bidradar/state-procurement-pdaa-vadsir-scorer/)** · **[EU EAA / EN 301 549 Auditor](https://secondforeman.com/bidradar/eaa-en-301-549-auditor/)**
-> - **Instant Self-Serve Pro Pass (Stripe):** [**Unlock Monthly Pro ($29/mo, cancel anytime)**](https://secondforeman.com/api/checkout?plan=monthly&from=bidradar) · [**Founding Annual Suite ($149/yr)**](https://secondforeman.com/api/checkout?plan=annual&from=bidradar) — *billed via **Second Foreman Pro**; one instant `SC1.` key unlocks 500-PDF batch CSVs, automated VPAT 2.5 / PDAA / Annex V `.md`+`.csv` exports, `608Pass`, `BidRadar`, `ContextGuard` & `SignalClip`.*
-> - **Done-For-You 0-Failure `veraPDF 1.30.4` Remediation (Gov P-Card / Net-30 PO Ready):** [**$2,500 Prepaid 1,650-Page Title II Block & Free Page-1 Proof (`SAM.gov` Active UEI `U4BYU2ELNVW1` · CAGE `280W0`)**](https://secondforeman.com/ada-remediation/#pricing)
+> - **Instant Self-Serve Pro Pass (Stripe):** [**30-Day One-Time Pass ($19, zero auto-renewal)**](https://secondforeman.com/api/checkout?plan=pass30&from=bidradar) · [**Monthly Pro ($29/mo)**](https://secondforeman.com/api/checkout?plan=monthly&from=bidradar) · [**Founding Annual Suite ($149/yr)**](https://secondforeman.com/api/checkout?plan=annual&from=bidradar) — *billed via **Second Foreman Pro**; one instant `SC1.` key unlocks 500-PDF batch CSVs, automated VPAT 2.5 / PDAA / Annex V `.md`+`.csv` exports, `608Pass`, `BidRadar`, `ContextGuard` & `SignalClip`.*
+> - **Done-For-You 0-Failure `veraPDF 1.30.4` Remediation (Stripe / Gov P-Card / Net-30 PO):** [**Remediate 1 PDF (<=50 pp, 24h Turnaround) — $99 One-Time Stripe**](https://secondforeman.com/api/checkout?plan=pdf99&from=ada) · [**$2,500 Prepaid 1,650-Page Title II Block & Free Page-1 Proof (`SAM.gov` Active UEI `U4BYU2ELNVW1` · CAGE `280W0`)**](https://secondforeman.com/ada-remediation/#pricing)
 
 ---
 
