@@ -246,6 +246,8 @@ class TestPdfUaAuditAction(unittest.TestCase):
                     "https://secondforeman.com/bidradar/state-procurement-pdaa-vadsir-scorer/",
                     summary_text,
                 )
+                self.assertIn("https://secondforeman.com/api/checkout?plan=pdf99&from=ada", summary_text)
+                self.assertIn("https://secondforeman.com/api/checkout?plan=pass30&from=web", summary_text)
                 self.assertIn(
                     "Our AI assistant handles the automated scanning and tagging, and Paul Edward Lewis Jr., Founder & Managing Member of Second Foreman LLC, oversees and guarantees every deliverable.",
                     summary_text,
