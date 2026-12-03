@@ -25,6 +25,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+__version__ = "1.2.6"
+
 REMEDIATION_URL = "https://secondforeman.com/pdf-remediation/"
 SIGNALCLIP_URL = "https://secondforeman.com/signalclip/"
 SIGNALCLIP_CWS_URL = "https://chromewebstore.google.com/detail/gmoeoooobgmecpnikopanmilbebjdphf"
@@ -33,8 +35,10 @@ VPAT_AUDITOR_URL = "https://secondforeman.com/bidradar/vpat-acroform-auditor/"
 EAA_AUDITOR_URL = "https://secondforeman.com/bidradar/eaa-en-301-549-auditor/"
 ADA_EXCEPTIONS_WORKSHEET_URL = "https://secondforeman.com/bidradar/ada-title-ii-exceptions-undue-burden-worksheet/"
 STATE_PROCUREMENT_SCORER_URL = "https://secondforeman.com/bidradar/state-procurement-pdaa-vadsir-scorer/"
-SINGLE_PDF_CHECKOUT_URL = "https://secondforeman.com/api/checkout?plan=pdf99&from=ada"
-PRO_PASS_30D_URL = "https://secondforeman.com/api/checkout?plan=pass30&from=web"
+SINGLE_PDF_CHECKOUT_URL = "https://secondforeman.com/api/checkout?plan=pdf99&from=github_action"
+PRO_PASS_30D_URL = "https://secondforeman.com/api/checkout?plan=pass30&from=github_action"
+PRO_MONTHLY_URL = "https://secondforeman.com/api/checkout?plan=monthly&from=github_action"
+PRO_ANNUAL_URL = "https://secondforeman.com/api/checkout?plan=annual&from=github_action"
 
 # Published Second Foreman LLC unit rates (Fixed-Fee Remediation Order Schedule)
 RATE_STANDARD_TEXT_PAGE = 1.50
@@ -967,6 +971,8 @@ def audit_pdf_bytes(data: bytes, *, file_path: str = "") -> dict[str, Any]:
         "remediationEstimateUsd": 0.0,
         "issues": [],
         "remediationUrl": REMEDIATION_URL,
+        "singlePdfCheckoutUrl": SINGLE_PDF_CHECKOUT_URL,
+        "proPass30dCheckoutUrl": PRO_PASS_30D_URL,
         "pdfInspectorUrl": PDF_INSPECTOR_URL,
         "vpatAuditorUrl": VPAT_AUDITOR_URL,
         "eaaAuditorUrl": EAA_AUDITOR_URL,
@@ -1161,9 +1167,11 @@ def render_markdown_summary(results: list[dict[str, Any]]) -> str:
             "---",
             (
                 f"Need failing PDFs remediated to **0-failure veraPDF ISO 14289-1 (PDF/UA-1)**? "
-                f"[Order 24h Single-PDF Remediation (<=50 pp) — $99 Stripe]({SINGLE_PDF_CHECKOUT_URL}), "
-                f"request a free Page-1 proof or $2,500 P-Card block at "
-                f"[Second Foreman LLC]({REMEDIATION_URL}), unlock a [30-Day Pro Pass — $19 One-Time]({PRO_PASS_30D_URL}), "
+                f"[Order 24h Single-PDF Remediation (<=50 pp) — $99 One-Time Stripe]({SINGLE_PDF_CHECKOUT_URL}), "
+                f"request a free Page-1 proof or $2,500 Agency P-Card block (`UEI: U4BYU2ELNVW1` / `CAGE: 280W0`) at "
+                f"[Second Foreman LLC]({REMEDIATION_URL}), unlock a "
+                f"[30-Day One-Time Pro Pass (No Auto-Renewal) — $19]({PRO_PASS_30D_URL}) "
+                f"([Monthly $29/mo]({PRO_MONTHLY_URL}) | [Annual $149/yr]({PRO_ANNUAL_URL})), "
                 f"score Texas DIR `1 TAC Ch. 206 & 213` PDAA/VADSIR, WaTech `USER-01` & Virginia `HB2541` vendor bid readiness at "
                 f"[State Procurement PDAA & VADSIR Scorer]({STATE_PROCUREMENT_SCORER_URL}), triage archived PDFs & § 35.204 undue-burden prerequisites at "
                 f"[DOJ 28 CFR 35.201/35.204 Exceptions & Undue-Burden Worksheet]({ADA_EXCEPTIONS_WORKSHEET_URL}), audit EU EAA & `EN 301 549` Clause 10 + Annex V statements at "
@@ -1251,6 +1259,7 @@ def main(argv: list[str] | None = None) -> int:
     if report_path:
         payload = {
             "summary": {
+                "version": __version__,
                 "totalPdfs": total,
                 "passedPdfs": passed,
                 "failedPdfs": failed,

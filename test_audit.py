@@ -246,8 +246,10 @@ class TestPdfUaAuditAction(unittest.TestCase):
                     "https://secondforeman.com/bidradar/state-procurement-pdaa-vadsir-scorer/",
                     summary_text,
                 )
-                self.assertIn("https://secondforeman.com/api/checkout?plan=pdf99&from=ada", summary_text)
-                self.assertIn("https://secondforeman.com/api/checkout?plan=pass30&from=web", summary_text)
+                self.assertIn("https://secondforeman.com/api/checkout?plan=pdf99&from=github_action", summary_text)
+                self.assertIn("https://secondforeman.com/api/checkout?plan=pass30&from=github_action", summary_text)
+                self.assertIn("UEI: U4BYU2ELNVW1", summary_text)
+                self.assertIn("CAGE: 280W0", summary_text)
                 self.assertIn(
                     "Our AI assistant handles the automated scanning and tagging, and Paul Edward Lewis Jr., Founder & Managing Member of Second Foreman LLC, oversees and guarantees every deliverable.",
                     summary_text,
@@ -259,9 +261,19 @@ class TestPdfUaAuditAction(unittest.TestCase):
                 self.assertIn("failed-pdfs=1", gh_outputs)
 
                 payload = json.loads(json_report.read_text(encoding="utf-8"))
+                self.assertEqual(audit_pdfs.__version__, "1.2.6")
+                self.assertEqual(payload["summary"]["version"], "1.2.6")
                 self.assertEqual(payload["summary"]["totalPdfs"], 2)
                 self.assertEqual(payload["summary"]["passedPdfs"], 1)
                 self.assertEqual(payload["summary"]["failedPdfs"], 1)
+                self.assertEqual(
+                    payload["summary"]["singlePdfCheckoutUrl"],
+                    "https://secondforeman.com/api/checkout?plan=pdf99&from=github_action",
+                )
+                self.assertEqual(
+                    payload["summary"]["proPass30dCheckoutUrl"],
+                    "https://secondforeman.com/api/checkout?plan=pass30&from=github_action",
+                )
                 self.assertEqual(
                     payload["summary"]["vpatAuditorUrl"],
                     "https://secondforeman.com/bidradar/vpat-acroform-auditor/",
@@ -277,6 +289,14 @@ class TestPdfUaAuditAction(unittest.TestCase):
                 self.assertEqual(
                     payload["summary"]["stateProcurementScorerUrl"],
                     "https://secondforeman.com/bidradar/state-procurement-pdaa-vadsir-scorer/",
+                )
+                self.assertEqual(
+                    payload["results"][0]["singlePdfCheckoutUrl"],
+                    "https://secondforeman.com/api/checkout?plan=pdf99&from=github_action",
+                )
+                self.assertEqual(
+                    payload["results"][0]["proPass30dCheckoutUrl"],
+                    "https://secondforeman.com/api/checkout?plan=pass30&from=github_action",
                 )
                 self.assertEqual(
                     payload["results"][0]["eaaAuditorUrl"],
@@ -327,6 +347,14 @@ class TestPdfUaAuditAction(unittest.TestCase):
                     os.environ.pop("GITHUB_OUTPUT", None)
                 else:
                     os.environ["GITHUB_OUTPUT"] = old_output
+
+    def test_readme_upgrade_surfaces_lead_with_pdf99_pass30_and_cage(self) -> None:
+        readme_text = (Path(__file__).resolve().parent / "README.md").read_text(encoding="utf-8")
+        self.assertIn("https://secondforeman.com/api/checkout?plan=pdf99&from=github_action", readme_text)
+        self.assertIn("https://secondforeman.com/api/checkout?plan=pass30&from=github_action", readme_text)
+        self.assertIn("UEI: U4BYU2ELNVW1", readme_text)
+        self.assertIn("CAGE: 280W0", readme_text)
+        self.assertNotIn("buy.stripe.com", readme_text)
 
 
 if __name__ == "__main__":
